@@ -290,7 +290,7 @@ function! s:wrap(string,char,type,removed,special)
     let keeper = before.keeper.after
   elseif type =~ "^\<C-V>"
     " Really we should be iterating over the buffer
-    let repl = substitute(before,'[\\~]','\\&','g').'\1'.substitute(after,'[\\~]','\\&','g')
+    let repl = substitute(before.extraspace,'[\\~]','\\&','g').'\1'.substitute(extraspace.after,'[\\~]','\\&','g')
     let repl = substitute(repl,'\n',' ','g')
     let keeper = substitute(keeper."\n",'\(.\{-\}\)\(\n\)',repl.'\n','g')
     let keeper = substitute(keeper,'\n\%$','','')
